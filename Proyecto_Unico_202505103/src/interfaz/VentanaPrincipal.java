@@ -132,12 +132,12 @@ public class VentanaPrincipal extends JFrame {
         lineaDos.setBounds(482, 106, 350, 28);
         panelNoticias.add(lineaDos);
 
-        JLabel lineaCuatro = new JLabel ("doctor doom");
-        lineaCuatro.setForeground(Color.WHITE);
-        lineaCuatro.setFont(new Font ("Arial", Font.PLAIN, 18));
-        lineaCuatro.setBounds (482, 155, 366,30);
-        panelNoticias.add(lineaCuatro);
-
+        JLabel lineaTres = new JLabel("No te quedes sin el tuyo!!!!");
+        lineaTres.setForeground(Color.WHITE);
+        lineaTres.setFont(new Font("Arial", Font.PLAIN, 18));
+        lineaTres.setBounds(482, 150, 350, 28);
+        panelNoticias.add(lineaTres);
+        
         botonAcercaDe = new JButton("About");
         botonAcercaDe.setBounds(30, 474, 115, 36);
         add(botonAcercaDe);
