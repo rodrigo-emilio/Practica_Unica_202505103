@@ -20,7 +20,7 @@ import javax.swing.SwingConstants;
 import logica.SistemaBiblioteca;
 import modelo.Usuario;
 
-// [UBICACION-PRINCIPAL] Pantalla principal con Login, Logout, Biblioteca, Admin, About y noticias
+// [UBICACION-PRINCIPAL] Pantalla principal con Login, Logout, Biblioteca, Admin, Bibliografía, About y noticias
 public class VentanaPrincipal extends JFrame {
 
     private SistemaBiblioteca sistemaBiblioteca;
@@ -28,6 +28,7 @@ public class VentanaPrincipal extends JFrame {
     private JPanel barraSuperior;
     private JButton botonBiblioteca;
     private JButton botonPanelAdmin;
+    private JButton botonBibliografia;
     private JButton botonIngreso;
     private JButton botonCerrarSesion;
     private JButton botonAcercaDe;
@@ -62,23 +63,27 @@ public class VentanaPrincipal extends JFrame {
         etiquetaEstadoUsuario = new JLabel("Sesión: Invitado");
         etiquetaEstadoUsuario.setForeground(Color.WHITE);
         etiquetaEstadoUsuario.setFont(new Font("Arial", Font.BOLD, 13));
-        etiquetaEstadoUsuario.setBounds(20, 18, 390, 26);
+        etiquetaEstadoUsuario.setBounds(20, 18, 250, 26);
         barraSuperior.add(etiquetaEstadoUsuario);
 
         botonBiblioteca = new JButton("Biblioteca");
-        botonBiblioteca.setBounds(420, 14, 102, 34);
+        botonBiblioteca.setBounds(280, 14, 96, 34);
         barraSuperior.add(botonBiblioteca);
 
         botonPanelAdmin = new JButton("Admin");
-        botonPanelAdmin.setBounds(530, 14, 95, 34);
+        botonPanelAdmin.setBounds(384, 14, 80, 34);
         barraSuperior.add(botonPanelAdmin);
 
+        botonBibliografia = new JButton("Bibliografía");
+        botonBibliografia.setBounds(472, 14, 108, 34);
+        barraSuperior.add(botonBibliografia);
+
         botonIngreso = new JButton("Login");
-        botonIngreso.setBounds(635, 14, 95, 34);
+        botonIngreso.setBounds(588, 14, 86, 34);
         barraSuperior.add(botonIngreso);
 
         botonCerrarSesion = new JButton("Logout");
-        botonCerrarSesion.setBounds(740, 14, 95, 34);
+        botonCerrarSesion.setBounds(682, 14, 90, 34);
         barraSuperior.add(botonCerrarSesion);
 
         JLabel etiquetaLogo = new JLabel();
@@ -155,12 +160,22 @@ public class VentanaPrincipal extends JFrame {
             }
         });
 
+        botonBibliografia.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent evento) {
+                VentanaBibliografia dialogoBibliografia = new VentanaBibliografia(
+                        VentanaPrincipal.this, sistemaBiblioteca);
+                dialogoBibliografia.setVisible(true);
+            }
+        });
+
         botonIngreso.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent evento) {
                 VentanaIngreso dialogoIngreso = new VentanaIngreso(
                         VentanaPrincipal.this, sistemaBiblioteca);
                 dialogoIngreso.setVisible(true);
+                actualizarEstadoSesion();
             }
         });
 
@@ -200,6 +215,7 @@ public class VentanaPrincipal extends JFrame {
             etiquetaEstadoUsuario.setText("Sesión: Invitado");
             botonBiblioteca.setVisible(false);
             botonPanelAdmin.setVisible(false);
+            botonBibliografia.setVisible(false);
             botonIngreso.setEnabled(true);
             botonCerrarSesion.setEnabled(false);
         } else {
@@ -209,6 +225,7 @@ public class VentanaPrincipal extends JFrame {
             boolean esAdmin = "admin".equalsIgnoreCase(usuarioActual.getRol());
             botonBiblioteca.setVisible(true);
             botonPanelAdmin.setVisible(esAdmin);
+            botonBibliografia.setVisible(esAdmin);
             botonIngreso.setEnabled(false);
             botonCerrarSesion.setEnabled(true);
         }
