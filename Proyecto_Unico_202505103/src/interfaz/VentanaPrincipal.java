@@ -111,7 +111,7 @@ public class VentanaPrincipal extends JFrame {
 
         JLabel etiquetaImagenFeria = new JLabel();
         etiquetaImagenFeria.setBounds(22, 18, 435, 178);
-        cargarImagenEscalada(etiquetaImagenFeria, "/imagen/feria_libros.jpg", "Feria de Libros");
+        cargarImagenEscalada(etiquetaImagenFeria, "/imagen/feria_libros.png", "Feria de Libros");
         panelNoticias.add(etiquetaImagenFeria);
 
         JLabel tituloNoticias = new JLabel("NOTICIAS:");
@@ -132,11 +132,11 @@ public class VentanaPrincipal extends JFrame {
         lineaDos.setBounds(482, 106, 350, 28);
         panelNoticias.add(lineaDos);
 
-        JLabel lineaTres = new JLabel("NO TE QUEDES SIN TU LIBRO!!!!!!!!!");
-        lineaTres.setForeground(Color.WHITE);
-        lineaTres.setFont(new Font("Arial", Font.PLAIN, 17));
-        lineaTres.setBounds(482, 152, 360, 28);
-        panelNoticias.add(lineaTres);
+        JLabel lineaCuatro = new JLabel ("doctor doom");
+        lineaCuatro.setForeground(Color.WHITE);
+        lineaCuatro.setFont(new Font ("Arial", Font.PLAIN, 18));
+        lineaCuatro.setBounds (482, 155, 366,30);
+        panelNoticias.add(lineaCuatro);
 
         botonAcercaDe = new JButton("About");
         botonAcercaDe.setBounds(30, 474, 115, 36);
